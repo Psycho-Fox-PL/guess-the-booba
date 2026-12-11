@@ -358,6 +358,11 @@ window.CHARACTERS = [
     "name": "SkaiWolfu",
     "clueFile": "booba.png",
     "fullFile": "full.png"
+  },
+  {
+    "name": "noriqo",
+    "clueFile": "booba.png",
+    "fullFile": "full.png"
   }
 ];
 
