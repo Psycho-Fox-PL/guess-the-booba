@@ -250,7 +250,7 @@ window.CHARACTERS = [
     "fullFile": "full.png"
   },
   {
-    "name": "Renderedwe",
+    "name": "Renderedew(Carcass)",
     "clueFile": "booba.png",
     "fullFile": "full.png"
   },
