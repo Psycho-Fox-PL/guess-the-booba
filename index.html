@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171923">
+  <title>Quiz VTuberek</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <header class="top">
+      <div><p class="eyebrow">QUIZ VTUBEREK</p><h1>Kto to jest?</h1></div>
+      <div class="score" aria-live="polite"><span id="score">0/0</span><small>punkty</small></div>
+    </header>
+
+    <p id="status" class="status">Wczytuję listę postaci…</p>
+    <div id="game" hidden>
+      <div class="image-wrap"><img id="clue" alt="Fragment modelu VTuberki"></div>
+      <p class="prompt">Wybierz poprawną nazwę:</p>
+      <div id="choices" class="choices"></div>
+      <section id="result" class="result" hidden aria-live="polite">
+        <h2 id="result-text"></h2>
+        <img id="full" class="full" alt="Pełny model VTuberki">
+        <button id="next" class="primary">Następne pytanie</button>
+      </section>
+    </div>
+    <footer><span>Każdy gracz ma własną losową kolejność.</span><button id="reset" class="text-button">Resetuj wynik</button></footer>
+  </main>
+  <script src="characters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
