@@ -13,7 +13,11 @@ function loadState() {
 }
 
 function saveState() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch { /* The game still works without saved progress. */ }
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+  } catch {
+    /* The game still works without saved progress. */
+  }
   $("#score").textContent = `${state.correct}/${state.answered}`;
 }
 
@@ -52,10 +56,14 @@ function renderQuestion() {
   if (!state.current) return drawQuestion();
   const current = state.current;
   $("#game").hidden = false;
-  $("#status").textContent = `Postać ${characters.length - state.deck.length}/${characters.length} w tej rundzie`;
+  $("#status").textContent =
+    `Postać ${characters.length - state.deck.length}/${characters.length} w tej rundzie`;
   const clue = characters.find((c) => c.name === current.answer);
   $("#clue").src = imageUrl(current.answer, clue.clueFile);
-  $("#clue").onerror = () => { $("#status").textContent = `Nie mogę wczytać obrazka wskazówki dla: ${current.answer}`; };
+  $("#clue").onerror = () => {
+    $("#status").textContent =
+      `Nie mogę wczytać obrazka wskazówki dla: ${current.answer}`;
+  };
   const choices = $("#choices");
   choices.replaceChildren();
   for (const name of current.choices) {
@@ -112,4 +120,5 @@ function start() {
   renderQuestion();
 }
 start();
+
 
