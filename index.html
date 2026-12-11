@@ -25,10 +25,19 @@
         <button id="next" class="primary">Następne pytanie</button>
       </section>
     </div>
+    <section id="finished" class="result finished" hidden aria-live="polite">
+      <h2>Runda ukończona!</h2>
+      <p id="finished-score"></p>
+      <div class="finished-actions">
+        <a id="repository-link" class="primary github-link" href="https://github.com/Psycho-Fox-PL/guess-the-booba" target="_blank" rel="noopener noreferrer">Zostaw gwiazdkę na GitHubie</a>
+        <button id="play-again" class="secondary-button">Zagraj ponownie</button>
+      </div>
+    </section>
     <footer><span>Każdy gracz ma własną losową kolejność.</span><button id="reset" class="text-button">Resetuj wynik</button></footer>
   </main>
   <script src="characters.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
+
 
