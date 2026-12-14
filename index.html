@@ -11,7 +11,7 @@
   <main class="card">
     <header class="top">
       <div><p class="eyebrow">guess the booba</p><h1>Kto to jest?</h1></div>      
-      <div class="score" aria-live="polite"><span id="score">0/0</span><small>punkty</small></div>
+      <div class="score" aria-live="polite"><span id="score">0/0</span><small>punkty z całej listy</small></div>
     </header>
       <div id="zrudlo" class="zrudlo"><p>wszystkie modele brane z <a href="https://plvtuber.pl" target="_blank" rel="noopener noreferrer">https://plvtuber.pl</a></p></div>
     <p id="status" class="status">Wczytuję listę postaci…</p>
@@ -28,6 +28,11 @@
     <section id="finished" class="result finished" hidden aria-live="polite">
       <h2>Runda ukończona!</h2>
       <p id="finished-score"></p>
+      <section class="leaderboard" aria-labelledby="leaderboard-title">
+        <h3 id="leaderboard-title">Topka</h3>
+        <ol id="leaderboard-list"></ol>
+        <p id="leaderboard-empty" hidden>Topka jest pusta — wpisy dodajesz w pliku topka.json.</p>
+      </section>
       <div class="finished-actions">
         <a id="repository-link" class="primary github-link" href="https://github.com/Psycho-Fox-PL/guess-the-booba" target="_blank" rel="noopener noreferrer">Zostaw gwiazdkę na GitHubie</a>
         <button id="play-again" class="secondary-button">Zagraj ponownie</button>
@@ -39,5 +44,7 @@
   <script src="app.js"></script>
 </body>
 </html>
+
+
 
 

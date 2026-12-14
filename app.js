@@ -21,7 +21,7 @@ function saveState() {
   } catch {
     /* The game still works without saved progress. */
   }
-  $("#score").textContent = `${state.correct}/${state.answered}`;
+  $("#score").textContent = `${state.correct}/${characters.length}`;
 }
 
 function shuffle(items) {
@@ -126,7 +126,19 @@ function revealResult() {
     : `Nie tym razem — poprawna odpowiedź: ${current.answer}.`;
 
   const full = characters.find((character) => character.name === current.answer);
-  $("#full").src = imageUrl(current.answer, full.fullFile);
+  const fullImage = $("#full");
+  fullImage.onload = scrollToNextButton;
+  fullImage.onerror = scrollToNextButton;
+  fullImage.src = imageUrl(current.answer, full.fullFile);
+  if (fullImage.complete) requestAnimationFrame(scrollToNextButton);
+}
+
+function scrollToNextButton() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("#next").scrollIntoView({
+    behavior: reducedMotion ? "auto" : "smooth",
+    block: "center",
+  });
 }
 
 function finishGame() {
@@ -136,12 +148,50 @@ function finishGame() {
   $("#finished").hidden = false;
   $("#status").textContent = "Koniec rundy!";
 
-  const percentage = state.answered
-    ? Math.round((state.correct / state.answered) * 100)
+  const percentage = characters.length
+    ? Math.round((state.correct / characters.length) * 100)
     : 0;
   $("#finished-score").textContent =
-    `Twój wynik: ${state.correct}/${state.answered} — ${percentage}%`;
+    `Twój wynik: ${state.correct}/${characters.length} — ${percentage}%`;
   $("#repository-link").href = REPOSITORY_URL;
+  renderLeaderboard();
+}
+
+function renderLeaderboard() {
+  const list = $("#leaderboard-list");
+  const empty = $("#leaderboard-empty");
+  list.replaceChildren();
+
+  const entries = Array.isArray(window.TOPKA)
+    ? window.TOPKA
+        .filter(
+          (entry) =>
+            entry &&
+            typeof entry.name === "string" &&
+            Number.isFinite(Number(entry.wynik)),
+        )
+        .sort((a, b) => Number(b.wynik) - Number(a.wynik))
+        .slice(0, 20)
+    : [];
+
+  empty.hidden = entries.length > 0;
+  for (const [index, entry] of entries.entries()) {
+    const item = document.createElement("li");
+    const label = document.createElement(entry.twitch ? "a" : "span");
+    label.textContent = entry.name;
+
+    if (entry.twitch && /^https:\/\/(www\.)?twitch\.tv\/[A-Za-z0-9_]+\/?$/i.test(entry.twitch)) {
+      label.href = entry.twitch;
+      label.target = "_blank";
+      label.rel = "noopener noreferrer";
+    } else if (entry.twitch) {
+      label.textContent += " (nieprawidłowy link)";
+    }
+
+    item.value = index + 1;
+    item.append(label);
+    list.append(item);
+  }
 }
 
 function startNewRound() {
@@ -169,13 +219,25 @@ $("#reset").addEventListener("click", () => {
   startNewRound();
 });
 
-function start() {
+async function loadLeaderboard() {
+  try {
+    const response = await fetch("./topka.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Nie udało się wczytać topka.json");
+    const entries = await response.json();
+    window.TOPKA = Array.isArray(entries) ? entries : [];
+  } catch {
+    // Gra nadal działa bez topki, np. przy otwarciu pliku bezpośrednio z dysku.
+    window.TOPKA = [];
+  }
+}
+async function start() {
   if (characters.length < 4) {
     $("#status").textContent =
       "Lista postaci jest pusta lub zawiera mniej niż cztery wpisy.";
     return;
   }
 
+  await loadLeaderboard();
   loadState();
   state.deck = state.deck.filter((name) =>
     characters.some((character) => character.name === name),
@@ -191,15 +253,22 @@ function start() {
 }
 
 function renderFinished() {
-  const percentage = state.answered
-    ? Math.round((state.correct / state.answered) * 100)
+  const percentage = characters.length
+    ? Math.round((state.correct / characters.length) * 100)
     : 0;
   $("#game").hidden = true;
   $("#finished").hidden = false;
   $("#status").textContent = "Koniec rundy!";
   $("#finished-score").textContent =
-    `Twój wynik: ${state.correct}/${state.answered} — ${percentage}%`;
+    `Twój wynik: ${state.correct}/${characters.length} — ${percentage}%`;
   $("#repository-link").href = REPOSITORY_URL;
+  renderLeaderboard();
 }
 
 start();
+
+
+
+
+
+
